@@ -2504,3 +2504,449 @@ textarea.form-control { max-width: 100%; }
   .stats-bar .stat-item span:first-child { width: 36px; height: 36px; font-size: 1.25rem; }
 }
 
+/* ============================================================
+   RESPONSIVE OVERHAUL — Mobile-first refinement (final cascade)
+   Coordinado por @ARIA · ejecutado por @VERA + @APEX
+   Esta sección sobreescribe todo lo anterior para garantizar
+   una experiencia mobile pulida desde 320px hasta 768px.
+   ============================================================ */
+
+/* ─── Tablet (≤960px) — transición ──────────────────────── */
+@media (max-width: 960px) {
+  .section { padding: 96px 0; }
+  .container { padding: 0 24px; }
+  h2 { margin-bottom: 3rem; }
+
+  .hero-grid { grid-template-columns: 1fr; gap: 56px; text-align: center; }
+  .hero-content { display: flex; flex-direction: column; align-items: center; }
+  .hero-eyebrow { align-self: center; }
+  .hero-actions, .hero-links { justify-content: center; }
+  .hero-photo {
+    max-width: 340px;
+    margin: 0 auto;
+    --photo-rotate: 0deg;
+  }
+  .hero-photo::before { display: none; }
+  .hero-subhead { margin-left: auto; margin-right: auto; }
+
+  .menu-toggle { display: block; }
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: rgba(13, 27, 58, 0.96);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    flex-direction: column;
+    padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height var(--duration-base) var(--ease-out);
+    gap: 0;
+    border-bottom: 1px solid rgba(200, 169, 81, 0.2);
+  }
+  .navbar.scrolled .nav-links {
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 12px 32px rgba(13, 27, 58, 0.12);
+  }
+  .nav-links.active {
+    max-height: 480px;
+    padding: 12px 0 20px;
+  }
+  .nav-links li {
+    text-align: center;
+    padding: 14px 0;
+  }
+  .nav-links a { font-size: 0.9375rem; }
+
+  .scroll-hint { display: none; }
+  .section-dots { display: none; }
+}
+
+/* ─── Mobile estándar (≤768px) ──────────────────────────── */
+@media (max-width: 768px) {
+  .section { padding: 80px 0; }
+  .container { padding: 0 22px; }
+
+  /* Section headings */
+  h2 { font-size: clamp(1.875rem, 6vw, 2.25rem); margin-bottom: 2.5rem; }
+  .section-head { gap: 14px; row-gap: 10px; flex-direction: column; align-items: flex-start; }
+  .section-num {
+    padding-left: 0;
+    font-size: 0.6875rem;
+    align-self: flex-start;
+  }
+  .section-num::before { display: none; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: auto;
+    padding-top: 110px;
+    padding-bottom: 70px;
+  }
+  .hero-content h1 {
+    font-size: clamp(2.25rem, 9vw, 3rem);
+    line-height: 1.08;
+    text-align: center;
+  }
+  .hero-content h1 br { display: none; }
+  .hero-content h1 .accent::before { content: ' '; }
+
+  .hero-subhead {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 32px;
+    max-width: 100%;
+  }
+
+  .hero-meta {
+    width: 100%;
+    gap: 16px;
+    padding: 18px 0;
+    margin-bottom: 32px;
+    justify-content: space-around;
+    flex-wrap: nowrap;
+  }
+  .hero-meta-divider { display: none; }
+  .hero-meta-item {
+    flex: 1;
+    align-items: center;
+    text-align: center;
+    min-width: 0;
+  }
+  .hero-meta-num { font-size: 1.875rem; }
+  .hero-meta-label { font-size: 0.625rem; }
+
+  .hero-actions {
+    width: 100%;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .hero-actions .btn { width: 100%; max-width: 320px; }
+
+  .hero-photo { max-width: 280px; }
+
+  /* News strip pasa al flujo normal */
+  .news-strip {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    right: auto;
+    margin-top: 48px;
+    margin-left: -22px;
+    margin-right: -22px;
+    border-top: 1px solid rgba(200, 169, 81, 0.2);
+    border-bottom: 1px solid rgba(200, 169, 81, 0.2);
+  }
+  .news-strip-label { padding: 14px 18px; font-size: 0.625rem; letter-spacing: 0.12em; }
+  .news-marquee span { font-size: 0.8125rem; }
+
+  /* ── ABOUT ── */
+  .about-grid { grid-template-columns: 1fr; gap: 48px; }
+
+  .bio p { font-size: 1rem; line-height: 1.75; }
+  .bio-lead { font-size: 1.0625rem !important; line-height: 1.6 !important; }
+  .bio p:first-of-type::first-letter {
+    font-size: 3rem;
+    margin-right: 8px;
+    margin-top: 4px;
+  }
+
+  .bio-tags { gap: 6px; margin-top: 24px; }
+  .bio-tag { font-size: 0.6875rem; padding: 5px 12px; }
+
+  .stats-bar {
+    grid-template-columns: 1fr;
+    margin-top: 40px;
+  }
+  .stats-bar .stat-item { padding: 22px; }
+  .stat-icon { width: 40px; height: 40px; }
+  .stat-icon .icon { width: 18px; height: 18px; }
+  .stat-num { font-size: 1.25rem; }
+  .stat-label { font-size: 0.75rem; }
+
+  .education { padding: 32px 24px; }
+  .timeline-item { padding-left: 56px; }
+  .timeline::before { left: 19px; }
+  .timeline-icon { width: 38px; height: 38px; }
+  .timeline-icon .icon { width: 16px; height: 16px; }
+  .timeline-item h4 { font-size: 1rem; }
+
+  /* ── ÁREAS ── */
+  .areas-grid { grid-template-columns: 1fr; gap: 20px; }
+  .area-card {
+    padding: 36px 28px;
+    margin-top: 0;
+  }
+  .area-card-num {
+    font-size: 2rem;
+    top: 20px;
+    right: 24px;
+  }
+  .area-icon { width: 56px; height: 56px; margin-bottom: 24px; }
+  .area-icon .icon { width: 24px; height: 24px; }
+  .area-card h3 { font-size: 1.25rem; }
+  .area-card p { font-size: 0.9375rem; }
+
+  /* ── PUBLICACIONES ── */
+  .featured-block { margin-bottom: 56px; }
+  .featured-heading { font-size: 1.125rem; }
+  .featured-grid { grid-template-columns: 1fr; gap: 16px; }
+  .featured-card { padding: 28px 24px; }
+  .featured-title { font-size: 1.0625rem; padding-right: 24px; }
+
+  .pub-divider { margin: 8px 0 40px; }
+  .pub-divider span { font-size: 0.625rem; }
+
+  .pub-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .pub-counter { font-size: 0.6875rem; padding: 6px 14px; }
+
+  .pub-filters {
+    width: 100%;
+    gap: 6px;
+  }
+  .pub-filter {
+    padding: 8px 14px;
+    font-size: 0.75rem;
+  }
+  .pub-filter .filter-count {
+    min-width: 20px;
+    height: 20px;
+    font-size: 0.625rem;
+  }
+
+  .pub-year-group { margin-bottom: 48px; }
+  .pub-year-header {
+    font-size: 1.625rem;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+  .pub-year-header .count { font-size: 0.625rem; }
+
+  .pub-cards-grid { grid-template-columns: 1fr; gap: 16px; }
+  .pub-card { padding: 24px 22px; }
+  .pub-title { font-size: 1rem; line-height: 1.45; }
+  .pub-meta { font-size: 0.75rem; }
+
+  /* ── CONSULTORÍA ── */
+  .consulting-list { gap: 16px; }
+  .consulting-item {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 28px 24px;
+  }
+  .consulting-icon { width: 56px; height: 56px; }
+  .consulting-icon .icon { width: 24px; height: 24px; }
+  .consulting-content h3 { font-size: 1.125rem; }
+  .consulting-content p { font-size: 0.9375rem; }
+  .consulting-tag { font-size: 0.5625rem; }
+  .consulting-arrow { display: none; }
+
+  /* ── CONTACTO ── */
+  .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+  .contact-intro { font-size: 0.9375rem; margin-bottom: 24px; }
+  .form-control { padding: 14px 16px; font-size: 16px; /* 16px evita zoom iOS */ }
+  textarea.form-control { min-height: 120px; }
+  .form-group { margin-bottom: 20px; }
+
+  .contact-info {
+    padding: 40px 28px;
+  }
+  .contact-info h3 { font-size: 1.375rem; margin-bottom: 28px; }
+  .contact-info-list { gap: 22px; }
+  .contact-info-item { gap: 14px; }
+  .ci-icon { width: 38px; height: 38px; }
+  .ci-icon .icon { width: 16px; height: 16px; }
+  .info-block p { font-size: 0.6875rem; }
+  .info-block p:not(:first-child) { font-size: 0.875rem; }
+  .contact-info-item a { font-size: 0.875rem; }
+
+  /* ── FOOTER ── */
+  footer { padding: 48px 0 28px; }
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    text-align: center;
+    padding-bottom: 24px;
+  }
+  .footer-name { font-size: 1.125rem; }
+  .footer-links {
+    justify-content: center;
+    gap: 16px 24px;
+  }
+  .footer-meta { text-align: center; }
+
+  /* ── BACK TO TOP — táctil ── */
+  #back-to-top {
+    bottom: 20px;
+    right: 20px;
+    width: 48px;
+    height: 48px;
+  }
+
+  /* ── BUTTONS — touch target ─ */
+  .btn { min-height: 48px; }
+}
+
+/* ─── Mobile pequeño (≤480px) ───────────────────────────── */
+@media (max-width: 480px) {
+  .section { padding: 64px 0; }
+  .container { padding: 0 18px; }
+
+  h2 { font-size: clamp(1.625rem, 7vw, 2rem); margin-bottom: 2rem; }
+
+  .navbar { padding: 18px 0; }
+  .navbar.scrolled { padding: 14px 0; }
+  .nav-brand { font-size: 1.0625rem; }
+  .nav-brand::before { font-size: 0.6em; margin-right: 6px; }
+
+  .hero {
+    padding-top: 96px;
+    padding-bottom: 56px;
+  }
+  .hero-content h1 {
+    font-size: clamp(2rem, 9.5vw, 2.5rem);
+    line-height: 1.1;
+  }
+  .hero-eyebrow {
+    font-size: 0.5625rem;
+    padding: 6px 12px;
+    letter-spacing: 0.14em;
+    margin-bottom: 20px;
+  }
+  .hero-subhead {
+    font-size: 0.9375rem;
+    margin-bottom: 28px;
+  }
+
+  .hero-meta {
+    gap: 8px;
+    padding: 16px 0;
+    margin-bottom: 28px;
+  }
+  .hero-meta-num { font-size: 1.5rem; }
+  .hero-meta-label { font-size: 0.5625rem; letter-spacing: 0.08em; }
+
+  .hero-photo { max-width: 240px; }
+
+  .news-strip {
+    margin-left: -18px;
+    margin-right: -18px;
+    margin-top: 40px;
+  }
+  .news-strip-label {
+    padding: 12px 14px;
+    font-size: 0.5625rem;
+  }
+  .news-marquee { gap: 48px; padding-right: 48px; }
+  .news-marquee span { font-size: 0.75rem; }
+
+  /* About */
+  .bio p { font-size: 0.9375rem; }
+  .bio-lead { font-size: 1rem !important; }
+  .bio p:first-of-type::first-letter { font-size: 2.5rem; }
+
+  .stats-bar .stat-item { padding: 18px; gap: 12px; }
+  .stat-num { font-size: 1.125rem; }
+
+  .education { padding: 28px 20px; }
+  .education::before { left: 24px; padding: 4px 10px; font-size: 0.625rem; }
+  .timeline-item { padding-left: 50px; }
+  .timeline::before { left: 17px; }
+  .timeline-icon { width: 36px; height: 36px; }
+
+  /* Áreas */
+  .area-card {
+    padding: 32px 24px;
+  }
+  .area-card-num { font-size: 1.75rem; top: 18px; right: 20px; }
+  .area-icon { width: 52px; height: 52px; margin-bottom: 20px; }
+  .area-card h3 { font-size: 1.125rem; }
+  .area-card p { font-size: 0.875rem; }
+  .area-keywords span { font-size: 0.625rem; padding: 3px 8px; }
+
+  /* Publicaciones */
+  .featured-card { padding: 24px 20px; }
+  .featured-title { font-size: 1rem; }
+  .featured-abstract { font-size: 0.875rem; }
+
+  .pub-year-header {
+    font-size: 1.5rem;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+  }
+  .pub-card { padding: 22px 20px; }
+  .pub-title { font-size: 0.9375rem; }
+  .pub-meta { font-size: 0.6875rem; }
+
+  /* Consultoría */
+  .consulting-item {
+    padding: 24px 20px;
+    gap: 16px;
+  }
+  .consulting-icon { width: 48px; height: 48px; }
+  .consulting-icon .icon { width: 22px; height: 22px; }
+  .consulting-content h3 { font-size: 1.0625rem; }
+  .consulting-content p { font-size: 0.875rem; }
+
+  /* Contacto */
+  .contact-info { padding: 32px 22px; }
+  .contact-info h3 { font-size: 1.25rem; margin-bottom: 24px; }
+  .contact-availability { font-size: 0.8125rem; gap: 8px; }
+
+  /* Footer */
+  .footer-content { gap: 24px; }
+  .footer-links { font-size: 0.8125rem; gap: 14px 20px; }
+
+  /* Back to top más pequeño */
+  #back-to-top {
+    width: 44px;
+    height: 44px;
+    bottom: 16px;
+    right: 16px;
+  }
+}
+
+/* ─── Mobile muy pequeño (≤360px) — iPhone SE ───────────── */
+@media (max-width: 360px) {
+  .container { padding: 0 16px; }
+
+  .hero-content h1 { font-size: 1.875rem; }
+  .hero-meta { padding: 14px 0; }
+  .hero-meta-num { font-size: 1.375rem; }
+  .hero-meta-label { font-size: 0.5rem; }
+
+  .news-strip {
+    margin-left: -16px;
+    margin-right: -16px;
+  }
+
+  .pub-year-header { font-size: 1.375rem; }
+  .featured-card { padding: 22px 18px; }
+  .pub-card { padding: 20px 18px; }
+  .area-card { padding: 28px 22px; }
+  .consulting-item { padding: 22px 18px; }
+  .contact-info { padding: 28px 20px; }
+  .stats-bar .stat-item { padding: 16px; }
+  .education { padding: 24px 18px; }
+}
+
+/* ─── Landscape mobile (orientación apaisada) ───────────── */
+@media (max-width: 900px) and (orientation: landscape) and (max-height: 500px) {
+  .hero { min-height: auto; padding-top: 100px; padding-bottom: 60px; }
+  .hero-grid { grid-template-columns: 1fr 1fr; text-align: left; gap: 32px; }
+  .hero-photo { max-width: 220px; margin: 0; }
+  .hero-content { align-items: flex-start; }
+  .hero-actions { justify-content: flex-start; }
+  .news-strip { display: none; }
+}
+
