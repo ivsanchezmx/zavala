@@ -1,0 +1,42 @@
+# OS
+.DS_Store
+Thumbs.db
+*.swp
+
+# Editor
+.vscode/
+.idea/
+*.sublime-*
+
+# Python (process_photo.py)
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+
+# Node (futuro)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+.env
+.env.local
+
+# Build outputs
+dist/
+build/
+*.min.css.map
+*.min.js.map
+
+# Backup
+*.bak
+*~
+
+# Gemini/nano-banana edit artifacts
+generated_imgs/
+
+# Test outputs
+playwright-report/
+test-results/
+coverage/
+.lighthouseci/

@@ -1,0 +1,59 @@
+{
+  "$schema": "./publications.schema.json",
+  "meta": {
+    "author": "Edgar Hernández Zavala",
+    "orcid": "0000-0001-9291-7649",
+    "lastUpdated": "2025-04-08",
+    "totalCount": 35
+  },
+  "types": {
+    "Artículo":    { "bg": "#dbeafe", "text": "#1d4ed8", "label": "Artículo" },
+    "Ponencia":    { "bg": "#dcfce7", "text": "#15803d", "label": "Ponencia" },
+    "Capítulo":    { "bg": "#ede9fe", "text": "#7c3aed", "label": "Capítulo de libro" },
+    "Libro":       { "bg": "#fef3c7", "text": "#92400e", "label": "Libro" },
+    "Conferencia": { "bg": "#ccfbf1", "text": "#0f766e", "label": "Conferencia" },
+    "Revista":     { "bg": "#ffedd5", "text": "#c2410c", "label": "Revista" },
+    "Otro":        { "bg": "#f1f5f9", "text": "#475569", "label": "Otro" }
+  },
+  "publications": [
+    { "year": 2025, "type": "Artículo",    "title": "REMUVAC", "venue": "REMUVAC", "coauthors": "", "doi": null, "url": null, "featured": false },
+    { "year": 2025, "type": "Ponencia",    "title": "Masculinidades y perspectiva de género", "venue": "", "coauthors": "", "doi": null, "url": null, "featured": false },
+    { "year": 2025, "type": "Ponencia",    "title": "Turismo regional — CIAT Cancún", "venue": "CIAT", "coauthors": "", "doi": null, "url": null, "featured": false },
+    { "year": 2025, "type": "Libro",       "title": "Nuevos Retos en la Gestión Empresarial", "venue": "", "coauthors": "", "doi": null, "url": null, "featured": true, "abstract": "Compilación académica sobre los desafíos contemporáneos en la gestión de organizaciones empresariales en contextos latinoamericanos." },
+    { "year": 2025, "type": "Conferencia", "title": "HIGSA — Florida State University", "venue": "Florida State University", "coauthors": "", "doi": null, "url": null, "featured": true, "abstract": "Conferencia internacional sobre desarrollo regional y MIPYMES presentada en la Universidad Estatal de Florida." },
+    { "year": 2025, "type": "Capítulo",    "title": "Experiencia Visual y consumo", "venue": "BUAP", "coauthors": "", "doi": null, "url": null, "featured": false },
+    { "year": 2025, "type": "Ponencia",    "title": "XVII Congreso de Investigación", "venue": "FCEA — UATx", "coauthors": "", "doi": null, "url": null, "featured": false },
+    { "year": 2025, "type": "Capítulo",    "title": "Desarrollo regional y economía", "venue": "AMECIDER", "coauthors": "", "doi": null, "url": null, "featured": false },
+    { "year": 2025, "type": "Ponencia",    "title": "17° Coloquio RIGESSDO", "venue": "RIGESSDO", "coauthors": "", "doi": null, "url": null, "featured": false },
+    { "year": 2025, "type": "Ponencia",    "title": "16° RIGESDO", "venue": "RIGESDO", "coauthors": "Jessica", "doi": null, "url": null, "featured": false },
+
+    { "year": 2024, "type": "Ponencia",    "title": "Congreso Internacional — Lis", "venue": "", "coauthors": "", "doi": null, "url": null, "featured": false },
+    { "year": 2024, "type": "Ponencia",    "title": "XVI Congreso de Investigación — FCEA", "venue": "FCEA — UATx", "coauthors": "", "doi": null, "url": null, "featured": false },
+    { "year": 2024, "type": "Artículo",    "title": "Conocimientos y expectativas de los estudiantes de negocios en Tlaxcala", "venue": "ICEA — Hidalgo", "coauthors": "", "doi": null, "url": null, "featured": true, "abstract": "Estudio exploratorio sobre percepciones académicas y profesionales de estudiantes de licenciatura en negocios en universidades tlaxcaltecas." },
+    { "year": 2024, "type": "Ponencia",    "title": "RIIGESDO", "venue": "RIIGESDO", "coauthors": "Jessica", "doi": null, "url": null, "featured": false },
+    { "year": 2024, "type": "Conferencia", "title": "Conferencia académica regional", "venue": "ITESA — Hidalgo", "coauthors": "", "doi": null, "url": null, "featured": false },
+    { "year": 2024, "type": "Ponencia",    "title": "La Trinidad — emprendimiento universitario", "venue": "UPT", "coauthors": "", "doi": null, "url": null, "featured": false },
+    { "year": 2024, "type": "Ponencia",    "title": "CIIGESDO 2024", "venue": "CIIGESDO", "coauthors": "", "doi": null, "url": null, "featured": false },
+
+    { "year": 2023, "type": "Artículo",    "title": "Sustentabilidad organizacional en Latinoamérica", "venue": "", "coauthors": "", "doi": null, "url": null, "featured": false },
+    { "year": 2023, "type": "Ponencia",    "title": "Ponencia — Congreso FCEA 2023", "venue": "FCEA — UATx", "coauthors": "Fernanda Chávez", "doi": null, "url": null, "featured": false },
+    { "year": 2023, "type": "Libro",       "title": "Investigadores Jóvenes 2023", "venue": "", "coauthors": "", "doi": null, "url": null, "featured": false },
+    { "year": 2023, "type": "Ponencia",    "title": "¿Ciencia para qué? Reflexiones sobre investigación aplicada", "venue": "", "coauthors": "", "doi": null, "url": null, "featured": false },
+    { "year": 2023, "type": "Artículo",    "title": "El conocimiento y el aprendizaje como factores de éxito en dueños de Micro Unidades Económicas", "venue": "Universidad de Pamplona — Colombia", "coauthors": "", "doi": null, "url": null, "featured": true, "abstract": "Investigación cuantitativa sobre el rol del aprendizaje continuo y la gestión del conocimiento en el éxito de microempresarios." },
+    { "year": 2023, "type": "Ponencia",    "title": "CIIEES 2023", "venue": "CIIEES", "coauthors": "", "doi": null, "url": null, "featured": false },
+    { "year": 2023, "type": "Libro",       "title": "Capítulo en libro ANFECA 2023", "venue": "ANFECA", "coauthors": "", "doi": null, "url": null, "featured": false },
+    { "year": 2023, "type": "Ponencia",    "title": "Congreso Internacional de Investigación 2023", "venue": "", "coauthors": "", "doi": null, "url": null, "featured": false },
+
+    { "year": 2022, "type": "Artículo",    "title": "Innovación en la industria textil: factores de competitividad", "venue": "FACE", "coauthors": "", "doi": null, "url": null, "featured": false },
+    { "year": 2022, "type": "Artículo",    "title": "Recreación y calidad de vida: estudio comparativo Colombia–México", "venue": "", "coauthors": "", "doi": null, "url": null, "featured": false },
+    { "year": 2022, "type": "Artículo",    "title": "Artículo de divulgación científica", "venue": "EDURAMA", "coauthors": "", "doi": null, "url": null, "featured": false },
+    { "year": 2022, "type": "Artículo",    "title": "Cualidades intrínsecas determinantes del éxito en emprendedores del Estado de Tlaxcala", "venue": "GEON", "coauthors": "", "doi": null, "url": null, "featured": false },
+    { "year": 2022, "type": "Otro",        "title": "Bella Italia — cuento de divulgación", "venue": "", "coauthors": "", "doi": null, "url": null, "featured": false },
+
+    { "year": 2021, "type": "Libro",       "title": "Capítulo en REDESLA — Tomo III", "venue": "REDESLA", "coauthors": "", "doi": null, "url": null, "featured": false },
+    { "year": 2021, "type": "Libro",       "title": "Capítulo en REDESLA — Tomo V", "venue": "REDESLA", "coauthors": "", "doi": null, "url": null, "featured": false },
+    { "year": 2021, "type": "Artículo",    "title": "Investigación en negocios y desarrollo regional", "venue": "European Scientific Institute", "coauthors": "", "doi": null, "url": null, "featured": false },
+    { "year": 2021, "type": "Revista",     "title": "Publicación en Revista FCEA — Lavado 2021", "venue": "FCEA — UATx", "coauthors": "", "doi": null, "url": null, "featured": false },
+    { "year": 2021, "type": "Libro",       "title": "Capítulo en libro de Marketing 2021", "venue": "", "coauthors": "", "doi": null, "url": null, "featured": false }
+  ]
+}
