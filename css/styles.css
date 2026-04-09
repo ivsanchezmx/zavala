@@ -2505,6 +2505,38 @@ textarea.form-control { max-width: 100%; }
 }
 
 /* ============================================================
+   GUARDS UNIVERSALES contra overflow horizontal
+   ============================================================ */
+
+html, body {
+  overflow-x: hidden !important;
+  max-width: 100vw;
+  width: 100%;
+}
+
+/* Ningún descendiente puede expandirse más que su contenedor */
+img, video, svg, iframe, table {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Cualquier elemento de ancho completo respeta el viewport */
+.container,
+section,
+header,
+footer,
+main,
+nav {
+  max-width: 100vw;
+}
+
+/* Long text protection global */
+p, h1, h2, h3, h4, h5, li, a, span, div {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+/* ============================================================
    RESPONSIVE OVERHAUL — Mobile-first refinement (final cascade)
    Coordinado por @ARIA · ejecutado por @VERA + @APEX
    Esta sección sobreescribe todo lo anterior para garantizar
@@ -2624,19 +2656,23 @@ textarea.form-control { max-width: 100%; }
     gap: 12px;
     margin-bottom: 28px;
   }
-  .hero-actions .btn { width: 100%; max-width: 320px; }
+  .hero-actions .btn { width: 100%; max-width: 100%; }
 
-  .hero-photo { max-width: 280px; }
+  .hero-photo {
+    max-width: min(380px, 78vw);
+    width: 100%;
+  }
 
-  /* News strip pasa al flujo normal */
+  /* News strip pasa al flujo normal — full bleed limpio sin margin negativos */
   .news-strip {
     position: relative;
     bottom: auto;
     left: auto;
     right: auto;
     margin-top: 48px;
-    margin-left: -22px;
-    margin-right: -22px;
+    margin-left: 0;
+    margin-right: 0;
+    width: 100%;
     border-top: 1px solid rgba(200, 169, 81, 0.2);
     border-bottom: 1px solid rgba(200, 169, 81, 0.2);
   }
@@ -2836,11 +2872,12 @@ textarea.form-control { max-width: 100%; }
   .hero-meta-num { font-size: 1.5rem; }
   .hero-meta-label { font-size: 0.5625rem; letter-spacing: 0.08em; }
 
-  .hero-photo { max-width: 240px; }
+  .hero-photo { max-width: min(340px, 80vw); width: 100%; }
 
   .news-strip {
-    margin-left: -18px;
-    margin-right: -18px;
+    margin-left: 0;
+    margin-right: 0;
+    width: 100%;
     margin-top: 40px;
   }
   .news-strip-label {
@@ -2926,9 +2963,12 @@ textarea.form-control { max-width: 100%; }
   .hero-meta-label { font-size: 0.5rem; }
 
   .news-strip {
-    margin-left: -16px;
-    margin-right: -16px;
+    margin-left: 0;
+    margin-right: 0;
+    width: 100%;
   }
+
+  .hero-photo { max-width: min(300px, 82vw); width: 100%; }
 
   .pub-year-header { font-size: 1.375rem; }
   .featured-card { padding: 22px 18px; }
@@ -2944,9 +2984,181 @@ textarea.form-control { max-width: 100%; }
 @media (max-width: 900px) and (orientation: landscape) and (max-height: 500px) {
   .hero { min-height: auto; padding-top: 100px; padding-bottom: 60px; }
   .hero-grid { grid-template-columns: 1fr 1fr; text-align: left; gap: 32px; }
-  .hero-photo { max-width: 220px; margin: 0; }
+  .hero-photo { max-width: min(280px, 35vw); width: 100%; margin: 0; }
   .hero-content { align-items: flex-start; }
   .hero-actions { justify-content: flex-start; }
   .news-strip { display: none; }
+}
+
+/* ============================================================
+   HARDENING — Última capa anti-overflow con !important
+   Garantiza que el sitio no scrollee horizontalmente ni en
+   los dispositivos más estrechos ni con contenido extremo.
+   ============================================================ */
+
+@media (max-width: 768px) {
+  /* Contención dura del viewport */
+  html, body {
+    overflow-x: hidden !important;
+    max-width: 100vw !important;
+    width: 100% !important;
+    position: relative;
+  }
+
+  /* Hero NO puede ser flex row en mobile — sus children (container + news-strip)
+     deben apilarse verticalmente, no quedar lado a lado */
+  .hero {
+    display: block !important;
+  }
+  .hero > .container {
+    width: 100%;
+    display: block;
+  }
+
+  /* Container nunca excede viewport */
+  .container {
+    max-width: 100% !important;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Toda imagen es fluida */
+  img, picture, picture > * {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Hero photo: contenedor con tamaño explícito y centrado */
+  .hero-photo {
+    width: min(380px, 78vw);
+    max-width: min(380px, 78vw);
+    aspect-ratio: 4 / 5;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero-photo img,
+  .hero-photo picture {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* H1 con balance dinámico para evitar líneas huérfanas */
+  .hero-content h1 {
+    text-wrap: balance;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  /* Accent ya no se sale */
+  .hero-content h1 .accent {
+    display: inline;
+    padding-right: 0.05em;
+    margin-right: 0;
+    overflow-wrap: break-word;
+  }
+
+  /* Texto largo en cualquier card */
+  .pub-title, .featured-title, .area-card h3, .consulting-content h3 {
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  /* Stats labels */
+  .stat-label, .hero-meta-label {
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+
+  /* Footer links wrap suave */
+  .footer-links a { white-space: nowrap; }
+  .footer-links {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  /* Buttons ocupan ancho disponible sin exceder */
+  .btn {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Input/textarea no exceden contenedor */
+  input.form-control, textarea.form-control {
+    max-width: 100%;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Pub-counter, eyebrow y badges no fuerzan ancho */
+  .pub-counter, .hero-eyebrow, .pub-badge, .timeline-year, .consulting-tag {
+    max-width: 100%;
+  }
+
+  /* News strip: sin márgenes negativos, full bleed garantizado */
+  .news-strip {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+  }
+  .news-track {
+    min-width: 0;
+    flex: 1;
+  }
+
+  /* Stats bar: items no se rompen ni se desbordan */
+  .stats-bar {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* Section dots ocultos siempre en mobile */
+  .section-dots { display: none !important; }
+
+  /* Decorative orbs reducidos en mobile para no excederse */
+  .hero::after {
+    width: 280px;
+    height: 280px;
+    right: -20%;
+  }
+  .contact-info::before {
+    width: 240px;
+    height: 240px;
+  }
+
+  /* Avatar fallback centrado */
+  .avatar-fallback {
+    font-size: 4rem;
+  }
+}
+
+/* iPhone SE / Galaxy Fold y similares (≤375px) */
+@media (max-width: 375px) {
+  .hero-photo {
+    width: min(320px, 80vw);
+    max-width: min(320px, 80vw);
+  }
+  .hero-content h1 {
+    font-size: clamp(1.75rem, 8vw, 2.25rem);
+    letter-spacing: -0.025em;
+  }
+  .hero-meta {
+    gap: 4px;
+  }
+  .hero-meta-num { font-size: 1.25rem; }
+  .hero-meta-label { font-size: 0.5rem; }
+  .container { padding: 0 14px; }
+  .btn { padding: 14px 20px; font-size: 0.875rem; }
+  .pub-filter { padding: 7px 12px; font-size: 0.6875rem; }
+}
+
+/* Galaxy Fold cerrado (≤320px) */
+@media (max-width: 320px) {
+  .container { padding: 0 12px; }
+  .hero-content h1 { font-size: 1.625rem; }
+  .hero-photo { width: 84vw; max-width: 84vw; }
+  .hero-meta { flex-direction: column; gap: 12px; padding: 14px 0; }
+  .hero-meta-divider { display: none; }
+  .news-strip-label { padding: 10px 12px; }
 }
 
